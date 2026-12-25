@@ -13,7 +13,7 @@ umask 002
 
 desktop=$1
 mount -o remount,exec,dev /home
-export HOME=/home/liveimages
+export HOME=/home/liveimagesmint
 dpkg -l cryptsetup 1>/dev/null 2>/dev/null || (echo cryptsetup not installed && exit -1)
 dpkg -l curl 1>/dev/null 2>/dev/null || (echo curl not installed && exit -1)
 dpkg -l grub-efi-amd64 1>/dev/null 2>/dev/null || (echo grub-efi-amd64 not installed && exit -1)
@@ -24,11 +24,11 @@ mkdir -p $desktop
 cd $desktop/
 lb clean --binary
 lb config --distribution trixie
-lb config -a amd64 --parent-archive-areas "main contrib non-free non-free-firmware" --archive-areas "main contrib non-free non-free-firmware" --bootappend-live "boot=live components locales=da_DK.UTF-8 keyboard-layouts=dk" --security true --debian-installer live
+lb config -a amd64 --parent-archive-areas "main contrib non-free non-free-firmware" --archive-areas "main contrib non-free non-free-firmware" --bootappend-live "/live/vmlinuz boot=live live-config live-media-path=/live locales=da_DK.UTF-8 keyboard-layouts=dk persistence persistence-encryption=luks" --security true --debian-installer none
 echo '! Packages Priority standard' > config/package-lists/standard.list.chroot
 case $desktop in
 cinnamon)  
-  echo task-danish task-danish-desktop >> config/package-lists/desktop.list.chroot
+  echo task-mate-desktop task-danish task-danish-desktop >> config/package-lists/desktop.list.chroot
   ;;
 *)
   echo only cinnamon
@@ -76,7 +76,8 @@ echo memtester >> config/package-lists/installer.list.chroot
 #echo rsync rsnapshot net-tools cryptsetup ecryptfs-utils >> config/package-lists/installer.list.chroot
 #echo meld vim-gnome emacs  >> config/package-lists/installer.list.chroot
 #echo python-mathgl >> config/package-lists/installer.list.chroot
-lb config --bootappend-live "boot=live components persistence persistence-encryption=luks locales=da_DK.UTF-8 keyboard-layouts=dk timezone=Europe/Copenhagen quiet splash"
+lb config -a amd64 --parent-archive-areas "main contrib non-free non-free-firmware" --archive-areas "main contrib non-free non-free-firmware" --bootappend-live "/live/vmlinuz boot=live live-config live-media-path=/live locales=da_DK.UTF-8 keyboard-layouts=dk persistence persistence-encryption=luks" --security true --debian-installer none
+
 wget --no-check-certificate -O opendcdiag https://drive.google.com/file/d/1v1AXEcucn4G_7nIgqTmZAsP6XBeqEbUc/view?usp=sharing
 
 if [ "$desktop" = "cinnamon" ]; then
@@ -128,7 +129,19 @@ cat << 'EOF' > /etc/apt/sources.list.d/mint.list
 deb http://packages.linuxmint.com gigi main upstream import backport
 EOF
 apt update
-apt-get install -y mint-meta-cinnamon 
+apt-get install -y mint-meta-cinnamon \
+mint-artwork \
+mint-themes \
+mint-y-icons \
+mint-x-icons \
+mintupdate \
+mintinstall \
+mintwelcome \
+mintlocale \
+mintstick \
+mintreport \
+timeshift  \
+live-installer
 EOFMINT
 
 mkdir -p config/hooks/normal 
