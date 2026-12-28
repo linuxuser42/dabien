@@ -47,6 +47,7 @@ echo plymouth plymouth-themes >> config/package-lists/installer.list.chroot
 echo firmware-misc-nonfree >> config/package-lists/installer.list.chroot
 echo x2goclient x2goserver >> config/package-lists/installer.list.chroot
 echo gparted >> config/package-lists/installer.list.chroot
+echo systemd-cryptsetup >> config/package-lists/installer.list.chroot
 echo calamares calamares-settings-debian  >> config/package-lists/installer.list.chroot
 echo gnome-software-plugin-flatpak flatpak  >> config/package-lists/installer.list.chroot
 echo rsync net-tools cryptsetup cryptsetup-initramfs >> config/package-lists/installer.list.chroot
