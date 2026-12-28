@@ -2,13 +2,13 @@ Kan du finde ud af at starte en PC op fra USB?
  
 Forestil dig at din PC ligger i din lomme og bare er en krypteret USB nøgle, du kan proppe i alle PC'er og starte op. Hvis du låner en vilkårlig - UEFI eller BIOS - baseret PC eller Mac kan du blot starte maskinen op fra nøglen uden at bruge PC'ens egen harddisk overhovedet. Du vil ikke være afhængig af nogen speciel PC/Mac, bare du kan skaffe en vilkårlig PC/Mac med 4GB ram, der ikke er mere end 5 år gammel.
 
-Forestil dig en ultracool grafisk platform der er en blanding mellem Windows, med traditionel startknap og kontrol panel, og med OSX-like panel for oven, en dash med program ikoner, og en Mac-agtig windows grid function med programvælger, der aktiveres når man fører musen op i venstre hjørne.
+Forestil dig en ultracool grafisk platform der er en blanding mellem Windows, med traditionel startknap og kontrol panel øverst, og med OSX-like panel nederst, samt en Mac-agtig Exposé function, der aktiveres når man fører musen op i venstre hjørne.
  
-Forestil dig så tilsidst en PC med alt det nødvendige installeret. For eksempel til dansk kontorbrug med LibreOffice, billedbehandling med Inkscape, Gthumb og Gimp, mediacenter med Kodi, videnskableligt arbejde med Octave og Eclipse programudvikling og ikke mindst: Bare gå på nettet med Googles Chromium browser eller Firefox. 
-... og at du nemt kan installere mere på USB nøglen fra en uudtømmelig kilde af gratis opensource programmer og spil.
+Forestil dig så tilsidst en PC med alt det nødvendige installeret. For eksempel til dansk kontorbrug med LibreOffice, billedbehandling med Inkscape, Gthumb, videnskableligt arbejde med Octave og ikke mindst: Bare gå på nettet med den åbne Chromium browser eller Firefox. 
+... og at du nemt kan installere mere på USB nøglen fra en uudtømmelig kilde af gratis programmer, f.eks. Steam og Signal
 
-Så har du definitionen på en Dabien nøgle. Dabien nøglen indeholder en af de mest stabile og ældste Linux distribtioner, Debian. Debian er også fundamentet for de mere kendte Linux distribioner Mint og Ubuntu.
-Dabien nøglen er GPL'ed (på Github: https://github.com/linuxuser42/dabien) og en 'compileret' version per 18. december 2018 kan downloades fra http://wwvaldemar.dk/debianstretchdk, nærmere http://wwvaldemar.dk/debianstretchdk/?full#10 . 
+Så har du definitionen på en Dabien nøgle. Dabien nøglen indeholder en af de mest stabile og ældste Linux distributioner, Debian. Debian er også fundamentet for de mere kendte Linux distribioner Mint og Ubuntu.
+Dabien nøglen er GPL'ed (på Github: https://github.com/linuxuser42/dabien) og en 'compileret' version på Google drive. 
 
 Hvordan laves den krypterede nøgle?  
 Når du har lagt iso'en på en DVD eller USB (i Linux fra terminalen vha. 'sudo if=debianstretchdkXYX.iso of=/dev/sdX bs=4M' - i windows vha Rufus https://rufus.ie/da_DK.html) startes op fra denne USB/DVD. 
@@ -20,5 +20,3 @@ Flere nøgler som julegave til alle dine venner?
 En kørende dabien nøgle kan fremstille nye nøgler. Kør programmet 'dabien Live USB'. Du kan vælge at klone med alle personlige data/programmer eller bare clone den rå nøgle som du startede med. 
 Pas på med ikke at hive USB nøgler ud men der skrives! Dette kan nemt ødelægge hardwaren! Brug eject knappen eller sluk inden.
 
-Backup løsning?
-Lav to nøgler og monter den anden også mens den første kører. Derefter kør 'dabien Backup'
